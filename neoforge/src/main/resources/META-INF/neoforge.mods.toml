@@ -1,0 +1,36 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mixins]]
+config = "ruby_races_companion.mixins.json"
+
+[[mods]]
+modId = "ruby_races_companion"
+version = "${version}"
+displayName = "Ruby Races Companion"
+authors = "Ruby"
+description = '''
+Standalone client Companion for Ruby Races. Sends the RBRY handshake and exact movement-key state.
+'''
+
+[[dependencies.ruby_races_companion]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,22)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.ruby_races_companion]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.ruby_races_companion]]
+modId = "architectury"
+type = "required"
+versionRange = "[13.0.11,14)"
+ordering = "AFTER"
+side = "CLIENT"

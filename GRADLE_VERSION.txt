@@ -1,0 +1,7 @@
+Gradle wrapper: 8.14.3
+Architectury Loom: 1.10.455
+Architectury Plugin: 3.4.158
+Shadow: 8.3.9
+Minecraft: 1.21.1
+
+Compatibility fix: Loom 1.17.x uses the Gradle Configuration.extendsFrom(Provider...) API, which is unavailable before Gradle 9.4. This project uses the older 1.21.1-era Loom line so Gradle 8.14.3 can be used.

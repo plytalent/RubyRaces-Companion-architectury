@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "ruby_races_companion",
+  "version": "${version}",
+  "name": "Ruby Races Companion",
+  "description": "Standalone client Companion for Ruby Races. Sends the Companion handshake and exact movement-key state when connected to an RBRY server.",
+  "authors": [
+    "Ruby"
+  ],
+  "license": "All Rights Reserved",
+  "environment": "client",
+  "mixins": [
+    { "config": "ruby_races_companion.mixins.json", "environment": "client" }
+  ],
+  "entrypoints": {
+    "client": [
+      "ruby.ruby_races.fabric.client.CompanionFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "architectury": ">=13.0.11",
+    "fabric-api": "*"
+  }
+}
