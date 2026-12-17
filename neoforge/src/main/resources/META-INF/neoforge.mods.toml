@@ -5,6 +5,9 @@ license = "All Rights Reserved"
 [[mixins]]
 config = "ruby_races_companion.mixins.json"
 
+[[mixins]]
+config = "ruby_races.mixins.json"
+
 [[mods]]
 modId = "ruby_races_companion"
 version = "${version}"
