@@ -10,7 +10,7 @@ import ruby.ruby_races.RubyRaces;
 public record CelestialSyncPayload(boolean isCelestial, long dodgeStartTick) implements CustomPacketPayload
 {
     public static final Type<CelestialSyncPayload> TYPE =
-            new Type<>(ResourceLocation.fromNamespaceAndPath(RubyRaces.MOD_ID, "celestial_sync"));
+            new Type<>(ResourceLocation.fromNamespaceAndPath("ruby_races", "celestial_sync"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, CelestialSyncPayload> CODEC =
             StreamCodec.composite(ByteBufCodecs.BOOL, CelestialSyncPayload::isCelestial, ByteBufCodecs.VAR_LONG, CelestialSyncPayload::dodgeStartTick, CelestialSyncPayload::new);

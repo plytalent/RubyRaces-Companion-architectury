@@ -66,14 +66,5 @@ public final class RubyRaces {
                 Celestial.setClientDodgeStartTick(payload.dodgeStartTick());
             });
         });
-
-        NetworkManager.registerS2CPayloadType(CelestialSyncPayload.TYPE, CelestialSyncPayload.CODEC);
-
-        NetworkManager.registerReceiver(NetworkManager.Side.S2C, CelestialSyncPayload.TYPE, CelestialSyncPayload.CODEC, (payload, context) -> {
-            context.queue(() -> {
-                Celestial.isCelestial = payload.isCelestial();
-                Celestial.setClientDodgeStartTick(payload.dodgeStartTick());
-            });
-        });
     }
 }
