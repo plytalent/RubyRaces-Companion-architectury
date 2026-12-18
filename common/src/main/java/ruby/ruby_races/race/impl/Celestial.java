@@ -60,12 +60,25 @@ public final class Celestial extends Race {
         d.extra.remove(LAST_DODGE);
         isCelestial = false;
         clientDodgeStartTick = -1L;
+        try
+        {
+            NetworkManager.sendToPlayer(p, new CelestialSyncPayload(false, -1L));
+        }
+        catch (Exception ignored)
+        {}
     }
 
     @Override
-    public void onRespawn(ServerPlayer p, PlayerData d) {
+    public void onRespawn(ServerPlayer p, PlayerData d)
+    {
         d.extra.remove(LAST_DODGE);
-        NetworkManager.sendToPlayer(p, new CelestialSyncPayload(true, -1L));
+        clientDodgeStartTick = -1L;
+        try
+        {
+            NetworkManager.sendToPlayer(p, new CelestialSyncPayload(true, -1L));
+        }
+        catch (Exception ignored)
+        {}
     }
 
     /** The plugin ran this on PlayerMoveEvent; every tick is the closest server-side equivalent. */
@@ -131,7 +144,8 @@ public final class Celestial extends Race {
         return false;
     }
 
-    public static boolean tryDodge(ServerPlayer p, PlayerData d, ServerLevel level) {
+    public static boolean tryDodge(ServerPlayer p, PlayerData d, ServerLevel level)
+    {
         long now = level.getGameTime();
         Long last = (Long) d.extra.get(LAST_DODGE);
         if (last != null && now - last < DODGE_COOLDOWN_TICKS) return false;
@@ -139,11 +153,21 @@ public final class Celestial extends Race {
         Vec3 dest = findDodgeLocation(p, level);
         if (dest == null) return false;
 
+        d.extra.put(LAST_DODGE, now);
+        clientDodgeStartTick = now;
+
         portalBurst(level, p.position());
         Compat.teleport(p, dest.x, dest.y, dest.z);
         portalBurst(level, dest);
-        NetworkManager.sendToPlayer(p, new CelestialSyncPayload(true, now));
-        clientDodgeStartTick = now;
+
+        try
+        {
+            NetworkManager.sendToPlayer(p, new CelestialSyncPayload(true, now));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
         return true;
     }
 
