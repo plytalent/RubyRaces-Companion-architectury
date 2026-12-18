@@ -1,6 +1,5 @@
 package ruby.ruby_races;
 
-import dev.architectury.event.events.client.ClientPlayerEvent;
 import dev.architectury.event.events.common.CommandRegistrationEvent;
 import dev.architectury.event.events.common.EntityEvent;
 import dev.architectury.event.events.common.InteractionEvent;
@@ -15,6 +14,8 @@ import ruby.ruby_races.command.RacesCommand;
 import ruby.ruby_races.net.Companion;
 import ruby.ruby_races.event.DamageHandler;
 import ruby.ruby_races.gui.VoidStorage;
+import ruby.ruby_races.payload.CelestialSyncPayload;
+import ruby.ruby_races.race.impl.Celestial;
 import ruby.ruby_races.util.Scheduler;
 import ruby.ruby_races.race.RaceManager;
 import ruby.ruby_races.race.Races;
@@ -58,5 +59,12 @@ public final class RubyRaces {
         InteractionEvent.RIGHT_CLICK_ITEM.register(RaceManager::onUseItem);
         EntityEvent.LIVING_HURT.register(DamageHandler::onHurt);
         CommandRegistrationEvent.EVENT.register((dispatcher, registry, selection) -> RacesCommand.register(dispatcher));
+
+        NetworkManager.registerReceiver(NetworkManager.Side.S2C, CelestialSyncPayload.TYPE, CelestialSyncPayload.CODEC, (payload, context) -> {
+            context.queue(() -> {
+                Celestial.isCelestial = payload.isCelestial();
+                Celestial.setClientDodgeStartTick(payload.dodgeStartTick());
+            });
+        });
     }
 }
