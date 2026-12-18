@@ -49,23 +49,39 @@ public final class Celestial extends Race {
     @Override
     public void onTickStart(ServerPlayer p, PlayerData d)
     {
-        isCelestial = true;
-        Long last = (Long) d.extra.get(LAST_DODGE);
-        clientDodgeStartTick = (last != null) ? last : -1L;
+        if (!Boolean.TRUE.equals(d.extra.get(SYNCED)))
+        {
+            Long last = (Long) d.extra.get(LAST_DODGE);
+            long startTick = (last != null) ? last : -1L;
+
+            isCelestial = true;
+            clientDodgeStartTick = startTick;
+            try
+            {
+                NetworkManager.sendToPlayer(p, new CelestialSyncPayload(true, startTick));
+                d.extra.put(SYNCED, true);
+            }
+            catch (Exception e)
+            {
+                e.printStackTrace();
+            }
+        }
     }
 
     @Override
     public void onLeave(ServerPlayer p, PlayerData d)
     {
         d.extra.remove(LAST_DODGE);
+        d.extra.remove(SYNCED);
         isCelestial = false;
         clientDodgeStartTick = -1L;
         try
         {
             NetworkManager.sendToPlayer(p, new CelestialSyncPayload(false, -1L));
         }
-        catch (Exception ignored)
-        {}
+        catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
